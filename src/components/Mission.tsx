@@ -13,7 +13,7 @@ const chip: CSSProperties = {
 
 export default function Mission() {
   const { sm, md: isMobile, short } = useBreakpoint()
-  const [tab, setTab] = useState(0)
+  const [tab, setTab] = useState(1)
   const tight = short && !isMobile
 
   const tabs = ["Focus", "Experience"]
@@ -53,7 +53,7 @@ export default function Mission() {
       period: "2026 – Present",
       role: "Co-Founder & CTO",
       org: "Glowdening",
-      type: "Founder",
+      type: "Co-Founder",
       desc: "Product and engineering for a wellbeing companion built around overwhelm. Current focus is long-term memory — and keeping that memory private.",
     },
     {
@@ -138,6 +138,21 @@ export default function Mission() {
           >
             The challenge isn't whether people use AI. It's helping them use it
             responsibly, transparently, and effectively.
+          </p>
+
+          <p
+            style={{
+              fontSize: "clamp(13px, 1.4svh, 15px)",
+              lineHeight: 1.65,
+              color: "#111110",
+              margin: tight ? "12px 0 0" : "16px 0 0",
+              paddingLeft: 12,
+              borderLeft: "2px solid rgba(17,17,16,0.18)",
+            }}
+          >
+            <span style={{ fontWeight: 600 }}>Highlight:</span> As Lead Programmer of
+            CUHK's VEX Robotics Team, I helped the team represent Hong Kong and
+            place 17th of 249 teams at the 2025 VEX Robotics World Championship.
           </p>
 
           <div

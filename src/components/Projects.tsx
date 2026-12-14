@@ -19,36 +19,33 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    title: "Meridian",
-    year: "2026",
-    desc: "Personal agent UI for a local model. Next.js streams chat to LM Studio's OpenAI-compatible API, with tools, skills, bounded memory, and a Travel Agent map.",
-    tech: ["Next.js", "LM Studio", "SQLite", "Leaflet"],
-    tag: "Local agent",
-    image: "/cards/meridian.png",
-    link: "https://github.com/Juiec/Meridian",
-  },
-  {
-    title: "Avatar Studio",
-    year: "2026",
-    desc: "Cloud PNG-tuber as a Python desktop app. iOS-style rig editor, MediaPipe face and hand tracking, morph frames, and a virtual webcam with overlay.",
-    tech: ["Python", "MediaPipe"],
-    tag: "Desktop",
-    image: "/cards/avatar-studio.png",
-    link: "https://github.com/Juiec/Avatar-studio",
+    title: "Trust-Based Writing Toolkit",
+    year: "2025–2027",
+    desc: "Final-year project in Learning Design & Technology: a way for students to declare AI use in writing without turning honesty into a penalty — designed to support honesty, not punish it. In progress.",
+    tech: ["AI Literacy", "Writing", "Education"],
+    tag: "In progress · Final year",
   },
   {
     title: "Glowdening",
     year: "2026",
-    desc: "A wellbeing companion for overwhelm. Led as co-founder and CTO, with long-term memory now in prototyping.",
-    tech: ["RAG", "Local LLM", "Supabase"],
+    desc: "An AI wellbeing companion built around overwhelm. As Co-Founder & CTO, I lead product and engineering. Current focus is prototyping long-term memory that retrieves context with SQL (PostgreSQL), without an embedding index, and keeping that memory private.",
+    tech: ["SQL", "PostgreSQL", "Local LLM", "Supabase"],
     tag: "Product",
-    image: "/cards/glowdeningAI.png",
+    image: "/cards/glowdeningAI.webp",
     link: "https://glowdening-ai.vercel.app/",
+  },
+  {
+    title: "Figure Skating AI",
+    year: "Academic",
+    desc: "Academic research at CUHK on fairer technical scores in figure skating. Proposed an AI-assisted judging workflow that uses 3D pose estimation and anonymized skeletal representations, so technique can be reviewed without seeing who the skater is.",
+    tech: ["Python", "VideoPose3D", "Pose Estimation"],
+    tag: "Research",
+    image: "/cards/figure_skating_jump.webp",
   },
   {
     title: "ISS Computer Vision",
     year: "2026",
-    desc: "Computer vision for facility operations — smoking and fall detection on NVIDIA Jetson. Training, testing, and on-device setup.",
+    desc: "Computer vision for facility operations at ISS Facility Services: smoking and fall detection on NVIDIA Jetson. I trained and evaluated custom YOLO detectors, set up Jetson devices for on-device inference, and compared vendor solutions. Internal work, so there is no public demo.",
     tech: ["Python", "YOLO", "OpenCV", "NVIDIA Jetson"],
     tag: "Computer vision",
     image: "/cards/SmokingDetection.jpg",
@@ -56,28 +53,24 @@ const PROJECTS: Project[] = [
   {
     title: "VEX Robotics — CUHK",
     year: "2024–2025",
-    desc: "Lead programmer for CUHK's VEX team. We placed 17th of 249 at the 2025 World Championship.",
+    desc: "Lead Programmer for CUHK's VEX Robotics Team, Sep 2024 – Sep 2025. Built autonomous and driver-controlled systems in C++ with PROS and LemLib, using PID control, Pure Pursuit, and sensor fusion. The team represented Hong Kong and placed 17th of 249 teams at the 2025 VEX Robotics World Championship.",
     tech: ["C++", "PROS", "LemLib", "PID", "Pure Pursuit"],
     tag: "Robotics",
-    image: "/cards/VEXRobotics.png",
+    image: "/cards/VEXRobotics.webp",
     link: "https://www4.mae.cuhk.edu.hk/newsnawards/robot-skills-champion-at-the-2024-2025-vex-robotics-competition-asia-open-finals/",
   },
   {
-    title: "Figure Skating AI",
-    year: "Academic",
-    desc: "Research on fairer technical scores in figure skating — using 3D pose estimation so judges can review technique without seeing who the skater is.",
-    tech: ["Python", "VideoPose3D", "Pose Estimation"],
-    tag: "Research",
-    image: "/cards/figure_skating_jump.gif",
-  },
-  {
-    title: "Trust-Based Writing Toolkit",
-    year: "2025–2027",
-    desc: "Final-year project: a way for students to declare AI use in writing without turning honesty into a penalty. In progress.",
-    tech: ["AI Literacy", "Writing", "Education"],
-    tag: "In progress · Final year",
+    title: "Meridian",
+    year: "2026",
+    desc: "Personal engineering project: an agent UI for a local model. Next.js streams chat to LM Studio's OpenAI-compatible API, with tools, skills, bounded memory, and a Travel Agent map.",
+    tech: ["Next.js", "LM Studio", "SQLite", "Leaflet"],
+    tag: "Local agent",
+    image: "/cards/meridian.webp",
+    link: "https://github.com/Juiec/Meridian",
   },
 ]
+
+const MOBILE_DEFAULT_COUNT = 3
 
 function assetUrl(path?: string) {
   if (!path) return ""
@@ -126,7 +119,7 @@ function ProjectCaption({ project }: { project: Project }) {
 
 function MobileProjects() {
   const [showAll, setShowAll] = useState(false)
-  const visible = showAll ? PROJECTS : PROJECTS.slice(0, 2)
+  const visible = showAll ? PROJECTS : PROJECTS.slice(0, MOBILE_DEFAULT_COUNT)
 
   return (
     <section id="projects" className="section-container">
