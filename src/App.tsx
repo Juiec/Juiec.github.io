@@ -6,6 +6,9 @@ import {
   type PointerEvent,
 } from "react"
 import Nav from "./components/Nav"
+import ScrollWave from "./components/ScrollWave"
+import VgpuScene from "./components/VgpuScene"
+import { hasWebGPU } from "./vgpu/capability"
 import Hero from "./components/Hero"
 import Mission from "./components/Mission"
 import Projects from "./components/Projects"
@@ -58,103 +61,6 @@ function GridBackground() {
           transition: "opacity 0.2s",
         }}
       />
-    </div>
-  )
-}
-
-// ─── 3D Wireframe Cube ───────────────────────────────────────────────────────
-function WireframeCube() {
-  const faces = ["front", "back", "left", "right", "top", "bottom"]
-  const stars = [
-    { top: "8%",    left: "10%",  delay: "0s"   },
-    { top: "15%",  right: "12%",  delay: "0.8s" },
-    { bottom: "18%", left: "8%", delay: "1.4s" },
-    { bottom: "10%", right: "15%", delay: "0.4s" },
-    { top: "40%",   left: "4%",   delay: "1.8s" },
-    { top: "30%",  right: "6%",   delay: "1.1s" },
-  ]
-
-  return (
-    <div className="wireframe-scene" style={{ width: 384, height: 384, position: "relative" }}>
-      {stars.map(({ delay, ...pos }, i) => (
-        <span key={i} className="star" style={{ ...(pos as CSSProperties), animationDelay: delay }}>
-          ✦
-        </span>
-      ))}
-      <div className="wireframe-center">
-        <div className="wireframe-orbit" style={{ width: 520, height: 520, border: "1.5px solid rgba(17,17,16,0.28)", animation: "orbit-a 10s linear infinite" }} />
-        <div className="wireframe-orbit" style={{ width: 460, height: 460, border: "1px solid rgba(17,17,16,0.18)", animation: "orbit-b 17s linear infinite" }} />
-        <div className="wireframe-cube">
-          {faces.map((f) => (
-            <div key={f} className={`wireframe-face face-${f}`}>
-              <div className="face-inner">
-                {Array.from({ length: 9 }).map((_, i) => <span key={i} />)}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-// ─── Scrolling cube ───────────────────────────────────────────────────────────
-function ScrollingCube() {
-  const [smoothProgress, setSmoothProgress] = useState(0)
-  const rawProgress = useRef(0)
-  const rafRef = useRef<number>(0)
-
-  useEffect(() => {
-    const onScroll = () => {
-      const vh = window.innerHeight || 800
-      rawProgress.current = Math.min(window.scrollY / (vh * 0.7), 1)
-    }
-    window.addEventListener("scroll", onScroll, { passive: true })
-
-    const tick = () => {
-      setSmoothProgress((prev) => {
-        const next = prev + (rawProgress.current - prev) * 0.07
-        return Math.abs(next - rawProgress.current) < 0.0001 ? rawProgress.current : next
-      })
-      rafRef.current = requestAnimationFrame(tick)
-    }
-    rafRef.current = requestAnimationFrame(tick)
-
-    return () => {
-      window.removeEventListener("scroll", onScroll)
-      cancelAnimationFrame(rafRef.current)
-    }
-  }, [])
-
-  const eased =
-    smoothProgress < 0.5
-      ? 4 * smoothProgress ** 3
-      : 1 - (-2 * smoothProgress + 2) ** 3 / 2
-
-  const scale = 1 + eased * 2.6
-  const opacity = 1.0 - eased * 0.77
-  const translateX = -8 + eased * 30
-
-  return (
-    <div
-      style={{
-        position: "fixed",
-        top: 0,
-        right: 0,
-        width: "54%",
-        height: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        pointerEvents: "none",
-        zIndex: 0,
-        transform: `translateX(${translateX}%) scale(${scale})`,
-        opacity,
-        transformOrigin: "center center",
-        willChange: "transform, opacity",
-      }}
-    >
-      <WireframeCube />
     </div>
   )
 }
@@ -489,6 +395,7 @@ function SectionDots({ active }: { active: number }) {
 export default function App() {
   const isMobile = useMobile()
   const [activeSection, setActiveSection] = useState(0)
+  const [gpuFailed, setGpuFailed] = useState(false)
   const snapTo = useScrollSnap(setActiveSection, isMobile)
 
   // Update nav only after scrolling stops (covers nav-link clicks and logo click)
@@ -514,11 +421,11 @@ export default function App() {
   return (
     <div style={{ background: "#f8f8f6", minHeight: "100vh", position: "relative", overflowX: "clip" }}>
       <GridBackground />
-      {isMobile ? null : <ScrollingCube />}
+      {hasWebGPU ? <VgpuScene onFail={() => setGpuFailed(true)} /> : <ScrollWave />}
       <SectionDots active={activeSection} />
       <Nav onLogoClick={() => snapTo(0)} activeSection={activeSection} />
       <div id="page-shell" style={{ position: "relative", zIndex: 1, paddingBottom: isMobile ? "calc(72px + env(safe-area-inset-bottom, 0px))" : 0 }}>
-        <Hero />
+        <Hero showFallback={!hasWebGPU || gpuFailed} />
         <Mission />
         <Projects />
         <Skills />

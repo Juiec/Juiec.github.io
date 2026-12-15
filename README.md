@@ -76,36 +76,60 @@ Typography scales with `clamp()` for fluid responsiveness:
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- Node.js 20+
-- pnpm 9+
+Follow these steps in **Windows PowerShell** to run the site on your computer.
 
-### Installation
+### 1. Install Node.js and pnpm
 
-```bash
-# Clone the repository
-git clone https://github.com/Juiec/Juice.github.io.git
-cd Juice.github.io
+Install **Node.js 22**. This is the version selected by the project's `.mise.toml` and meets Vite's runtime requirements. Then open a new PowerShell terminal and check that Node.js and npm are available:
 
-# Install dependencies
-pnpm install
-
-# Start development server (runs on 0.0.0.0:8443)
-pnpm dev
-
-# Build for production
-pnpm build
-
-# Preview production build
-pnpm preview
-
-# Format code
-pnpm format
+```powershell
+node --version
+npm --version
 ```
 
-### Environment Variables
+Install the project's package manager:
 
-Create a `.env.local` file for social and contact links:
+```powershell
+npm install --global pnpm@10.34.3
+pnpm --version
+```
+
+The pnpm version should be `10.34.3`.
+
+### 2. Open the project folder
+
+If you already have this repository on your computer, open PowerShell in its folder. In VS Code, use **Terminal → New Terminal**; the terminal should open at the project root (the folder containing `package.json`).
+
+To get a fresh copy instead, run:
+
+```powershell
+git clone https://github.com/Juiec/Juiec.github.io.git
+Set-Location Juiec.github.io
+```
+
+### 3. Install project dependencies
+
+Run this from the project root:
+
+```powershell
+pnpm install
+```
+
+Wait for it to finish before starting the app.
+
+### 4. Start the development server
+
+```powershellY
+pnpm dev
+```
+
+Keep this terminal open while you work. Open **http://localhost:8443** in your browser. The server uses port `8443`; if that port is already in use, stop the other process using it and run `pnpm dev` again.
+
+When you edit and save files under `src/`, Vite updates the page automatically. To stop the server, focus the terminal and press **Ctrl+C**.
+
+### 5. Optional: set contact links
+
+You can run the app without an env file. To show your own contact details, create `.env.local` in the project root and add the values you want:
 
 ```env
 VITE_GITHUB_HANDLE=@username
@@ -113,10 +137,10 @@ VITE_GITHUB_URL=https://github.com/username
 VITE_LINKEDIN_HANDLE=@username
 VITE_LINKEDIN_URL=https://linkedin.com/in/username
 VITE_EMAIL=hello@example.com
-VITE_WHATSAPP_NUMBER=+1234567890
 VITE_WHATSAPP_URL=https://wa.me/1234567890
-VITE_RESUME_PATH=/resume.pdf
 ```
+
+Save the file and restart `pnpm dev` if it is already running. Do not put secrets in these variables: Vite exposes `VITE_` values to the browser. The resume download uses `public/resume.pdf`.
 
 ---
 
@@ -133,6 +157,7 @@ The project uses **Tailwind CSS v4** with the `@tailwindcss/vite` plugin:
 ### Global Utilities
 
 Key CSS classes defined in `src/index.css`:
+
 - `.font-display`, `.font-body` — Font family helpers
 - `.eyebrow` — Small uppercase labels (13px)
 - `.section-heading` — Fluid section titles (28px–52px)
@@ -146,21 +171,19 @@ Key CSS classes defined in `src/index.css`:
 
 ### Hot Module Reloading
 
-Vite's HMR is enabled on `0.0.0.0:8443`. Changes to source files are instantly reflected in the browser.
+Vite's HMR is enabled on port `8443`. Changes to source files are instantly reflected in the browser.
 
 ### Build & Optimization
 
-```bash
-# Development build (faster, includes source maps)
-pnpm dev
-
-# Production build (optimized, minified)
+```powershell
+# Create an optimized production build in dist\
 pnpm build
 
-# Output: dist/ folder ready for deployment
+# Serve the production build locally at http://localhost:8443
+pnpm preview
 ```
 
-**Bundle size:** ~733 KB (minified), ~197 KB (gzip)
+To format the code, run `pnpm format`.
 
 ### Code Quality
 

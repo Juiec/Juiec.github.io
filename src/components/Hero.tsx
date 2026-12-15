@@ -1,7 +1,8 @@
 import { useBreakpoint } from "../hooks/useBreakpoint"
 import Eyebrow from "./Eyebrow"
+import NeuralGraph from "./NeuralGraph"
 
-export default function Hero() {
+export default function Hero({ showFallback = false }: { showFallback?: boolean }) {
   const { sm, md: isMobile, short: isShort } = useBreakpoint()
   return (
     <section
@@ -84,6 +85,11 @@ export default function Hero() {
           </a>
         </div>
       </div>
+      {!isMobile && showFallback && (
+        <div style={{ position: "relative", height: "100%", minHeight: 420 }}>
+          <NeuralGraph />
+        </div>
+      )}
     </section>
   )
 }

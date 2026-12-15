@@ -11,3 +11,5 @@ logs/
 *.log
 .claude-replay.*
 .tmp-*
+.unsloth_attachments/
+.unsloth-packages/
