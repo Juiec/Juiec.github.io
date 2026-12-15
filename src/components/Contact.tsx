@@ -122,7 +122,7 @@ export default function Contact() {
     },
     {
       label: "Download resume",
-      description: "PDF · Updated Sep 2026",
+      description: "PDF · Updated Dec 2026",
       href: RESUME_URL,
       icon: "↓",
       download: RESUME_FILENAME,
